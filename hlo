@@ -1,0 +1,132 @@
+-- ⛏ DenoScripts Menu with Loading Screen + 6 Equal Buttons + Smooth Hover (20s Loading)
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+
+-- 🟣 Mini Loading Box (Purple background)
+local loadingFrame = Instance.new("Frame", screenGui)
+loadingFrame.Size = UDim2.new(0,400,0,150)
+loadingFrame.Position = UDim2.new(0.5,-200,0.5,-75)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(128,0,128)
+loadingFrame.BorderSizePixel = 0
+Instance.new("UICorner", loadingFrame).CornerRadius = UDim.new(0,20)
+
+local loadingText = Instance.new("TextLabel", loadingFrame)
+loadingText.Size = UDim2.new(1,0,0,40)
+loadingText.Position = UDim2.new(0,0,0,20)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "Loading DenoScripts..."
+loadingText.TextColor3 = Color3.fromRGB(255,255,255)
+loadingText.TextScaled = true
+loadingText.Font = Enum.Font.GothamBold
+
+local extraText = Instance.new("TextLabel", loadingFrame)
+extraText.Size = UDim2.new(1,0,0,30)
+extraText.Position = UDim2.new(0,0,1,-30)
+extraText.BackgroundTransparency = 1
+extraText.Text = "Youtube : DenoScripts"
+extraText.TextColor3 = Color3.fromRGB(255,255,255)
+extraText.TextScaled = true
+extraText.Font = Enum.Font.Gotham
+
+local progressBarBg = Instance.new("Frame", loadingFrame)
+progressBarBg.Size = UDim2.new(1, -40, 0, 12)
+progressBarBg.Position = UDim2.new(0,20,1,-60)
+progressBarBg.BackgroundColor3 = Color3.fromRGB(80,0,80)
+progressBarBg.BorderSizePixel = 0
+Instance.new("UICorner", progressBarBg).CornerRadius = UDim.new(0,6)
+
+local progressBar = Instance.new("Frame", progressBarBg)
+progressBar.Size = UDim2.new(0,0,1,0)
+progressBar.BackgroundColor3 = Color3.fromRGB(200,0,255)
+progressBar.BorderSizePixel = 0
+Instance.new("UICorner", progressBar).CornerRadius = UDim.new(0,6)
+
+-- Animate loading bar (20s)
+TweenService:Create(progressBar, TweenInfo.new(20), {Size = UDim2.new(1,0,1,0)}):Play()
+task.wait(20)
+loadingFrame:Destroy()
+
+-- 📋 Main Menu (Right Side, Purple Background)
+local mainFrame = Instance.new("Frame", screenGui)
+mainFrame.Size = UDim2.new(0,200,0,320)
+mainFrame.Position = UDim2.new(1,-220,0.15,0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(128,0,128)
+mainFrame.Active = false
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0,12)
+
+local title = Instance.new("TextLabel", mainFrame)
+title.Size = UDim2.new(1,0,0,35)
+title.Position = UDim2.new(0,0,0,0)
+title.BackgroundTransparency = 1
+title.Text = "⚡ DenoScripts Menu"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+
+-- 🔘 Button function (equal size + smooth hover)
+local function addButton(name, url, order)
+    local btn = Instance.new("TextButton", mainFrame)
+    btn.Size = UDim2.new(1,-20,0,35)
+    btn.Position = UDim2.new(0,10,0,(40 * order))
+    btn.BackgroundColor3 = Color3.fromRGB(90,0,120)
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.GothamMedium
+    btn.TextScaled = true
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
+
+    -- Smooth hover effect
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(150,0,200)}):Play()
+    end)
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(90,0,120)}):Play()
+    end)
+
+    btn.MouseButton1Click:Connect(function()
+        -- Special case: Trade Scam (fixed GUI with cross button, no logo)
+        if name == "Trade Scam" then
+            local scamGui = Instance.new("ScreenGui", player.PlayerGui)
+            scamGui.Name = "TradeScamGui"
+            local scamFrame = Instance.new("Frame", scamGui)
+            scamFrame.Size = UDim2.new(0, 250, 0, 150)
+            scamFrame.Position = UDim2.new(0.5, -125, 0.5, -75)
+            scamFrame.BackgroundColor3 = Color3.fromRGB(60,0,90)
+            Instance.new("UICorner", scamFrame).CornerRadius = UDim.new(0,10)
+
+            local scamTitle = Instance.new("TextLabel", scamFrame)
+            scamTitle.Size = UDim2.new(1,0,0,35)
+            scamTitle.BackgroundTransparency = 1
+            scamTitle.Text = "Trade Scam"
+            scamTitle.TextColor3 = Color3.new(1,1,1)
+            scamTitle.Font = Enum.Font.GothamBold
+            scamTitle.TextScaled = true
+
+            local closeBtn = Instance.new("TextButton", scamFrame)
+            closeBtn.Size = UDim2.new(0,25,0,25)
+            closeBtn.Position = UDim2.new(1,-30,0,5)
+            closeBtn.Text = "✕"
+            closeBtn.TextScaled = true
+            closeBtn.BackgroundColor3 = Color3.fromRGB(200,50,50)
+            Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0,6)
+
+            closeBtn.MouseButton1Click:Connect(function()
+                scamGui:Destroy()
+            end)
+        else
+            loadstring(game:HttpGet(url))()
+        end
+    end)
+end
+
+-- ✅ All 6 Buttons Equal Size
+addButton("Egg Randomizer", 'loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/A/refs/heads/main/Sui"))()', 1)
+addButton("Auto Age", "https://raw.githubusercontent.com/crazy-xx/Auto-age-/refs/heads/main/C1", 2)
+addButton("Mutation Reroller", "https://raw.githubusercontent.com/crazy-xx/Mutation-/refs/heads/main/V1", 3)
+addButton("Pet Duplicator", "https://raw.githubusercontent.com/crazy-xx/Pet-duplicatir/refs/heads/main/Vi", 4)
+addButton("Trade Scam", "IGNORE_URL", 5) -- special case handled above
+addButton("Spawner", "https://raw.githubusercontent.com/veryimportantrr/x/refs/heads/main/gag_visual.lua", 6)
